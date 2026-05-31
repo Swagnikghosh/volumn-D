@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-white">
+  <div class="flex min-h-screen items-center justify-center px-4">
+    <div class="w-full max-w-2xl rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div class="mb-6 text-center">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF385C]/10">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            class="h-6 w-6 text-[#FF385C]">
+            <path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"></path>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-semibold text-gray-900">Create your account</h1>
+        <p class="mt-1 text-sm text-gray-500">Sign up to get started</p>
+      </div>
+
+      <form class="space-y-4" action="/signup" method="post" autocomplete="off">
+        <% if (typeof errors !=="undefined" && errors.length> 0) { %>
+          <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <ul class="list-disc pl-5">
+              <% errors.forEach((error)=> { %>
+                <li>
+                  <%= error %>
+                </li>
+                <% }) %>
+            </ul>
+          </div>
+          <% } %>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">First Name</label>
+                <input type="text" name="firstName"
+                  value="<%= oldInput && oldInput.firstName ? oldInput.firstName : '' %>"
+                  placeholder="Enter your first name"
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-[#FF385C] focus:ring-4 focus:ring-[#FF385C]/20 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Last Name</label>
+                <input type="text" name="lastName" value="<%= oldInput && oldInput.lastName ? oldInput.lastName : '' %>"
+                  placeholder="Enter your last name"
+                  class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-[#FF385C] focus:ring-4 focus:ring-[#FF385C]/20 focus:outline-none" />
+              </div>
+
+              <div class="md:col-span-2">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div class="md:col-span-2">
+                    <label class="mb-1 block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" name="email" value="<%= oldInput && oldInput.email ? oldInput.email : '' %>"
+                      autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                      placeholder="Enter your email"
+                      class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-[#FF385C] focus:ring-4 focus:ring-[#FF385C]/20 focus:outline-none" />
+                  </div>
+
+                  <div>
+                    <label class="mb-1 block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" name="password" autocomplete="new-password" placeholder="********"
+                      class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-[#FF385C] focus:ring-4 focus:ring-[#FF385C]/20 focus:outline-none" />
+                  </div>
+
+                  <div>
+                    <label class="mb-1 block text-sm font-medium text-gray-700">Confirm Password</label>
+                    <input type="password" name="confirmPassword" autocomplete="new-password" placeholder="********"
+                      class="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-[#FF385C] focus:ring-4 focus:ring-[#FF385C]/20 focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-medium text-gray-700">User Type</label>
+              <div class="flex items-center gap-6">
+                <label class="flex items-center gap-2 text-sm text-gray-700">
+                  <input type="radio" name="userType" value="user" <%=!oldInput || !oldInput.userType ||
+                    oldInput.userType==="user" ? "checked" : "" %>
+                  class="h-4 w-4 border-gray-300 text-[#FF385C] focus:ring-[#FF385C]/30" />
+                  User
+                </label>
+                <label class="flex items-center gap-2 text-sm text-gray-700">
+                  <input type="radio" name="userType" value="host" <%=oldInput && oldInput.userType==="host" ? "checked"
+                    : "" %>
+                  class="h-4 w-4 border-gray-300 text-[#FF385C] focus:ring-[#FF385C]/30" />
+                  Host
+                </label>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2">
+              <input type="checkbox" name="termsAccepted"
+                class="mt-1 h-4 w-4 rounded border-gray-300 text-[#FF385C] focus:ring-[#FF385C]/30" />
+              <label class="text-sm text-gray-600">
+                I agree to the
+                <a href="#" class="font-medium text-[#FF385C] hover:underline">Terms and Conditions</a>.
+              </label>
+            </div>
+
+            <button type="submit" class="w-full rounded-xl bg-[#FF385C] px-5 py-3 text-base font-semibold text-white shadow-sm transition
+                   hover:bg-[#E61E4D] hover:shadow-md active:scale-[0.98]
+                   focus:outline-none focus:ring-4 focus:ring-[#FF385C]/30">
+              Sign Up
+            </button>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>
